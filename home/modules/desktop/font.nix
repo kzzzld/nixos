@@ -21,7 +21,7 @@ in {
     kdeglobals.WM.activeFont = lib.mkForce "${font},10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1";
   };
 
-    programs.vscode.userSettings = {
+    programs.vscode.profiles.default.userSettings = {
       "editor.fontFamily" = lib.mkForce font;
       "terminal.integrated.fontFamily" = lib.mkForce font;
       "editor.inlayHints.fontFamily" = lib.mkForce font;
