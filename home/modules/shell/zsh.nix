@@ -1,4 +1,4 @@
-{...}: {
+{lib, pkgs, ...}: {
   programs.zsh = {
     enable = true;
 
@@ -6,8 +6,8 @@
     syntaxHighlighting.enable = true;
 
     shellAliases = {
-      "ls" = "eza -l --icons=always --color=always";
-      "mux" = "tmuxinator";
+      "ls" = "${lib.getExe pkgs.eza} -l --icons=always --color=always";
+      "mux" = lib.getExe pkgs.tmuxinator;
       "cd" = "z";
     };
 
@@ -16,14 +16,14 @@
       PATH = "$PATH:$HOME/.local/bin";
     };
 
-    initExtra = ''
+    initContent = ''
       [ -f ~/.secrets ] && source ~/.secrets
 
-      eval "$(zoxide init zsh)"
-      eval "$(starship init zsh)"
+      eval "$(${lib.getExe pkgs.zoxide} init zsh)"
+      eval "$(${lib.getExe pkgs.starship} init zsh)"
       set -o vi
 
-      fastfetch -c neofetch
+      ${lib.getExe pkgs.fastfetch} -c neofetch
       echo
       tmux list-sessions 2>/dev/null
     '';
