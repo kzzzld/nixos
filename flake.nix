@@ -59,6 +59,23 @@
       ];
     };
 
+    nixosConfigurations.nixpad-btw = nixpkgs.lib.nixosSystem {
+      modules = [
+        ./hosts/nixpad-btw/configuration.nix
+        ./hosts/common/configuration.nix
+
+        home-manager.nixosModules.home-manager
+        inputs.stylix.nixosModules.stylix
+        {
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+          home-manager.extraSpecialArgs = {inherit inputs;};
+          home-manager.backupFileExtension = "backup";
+          home-manager.users.kzzzl = import ./home/home.nix;
+        }
+      ];
+    };
+
     nixosConfigurations.nixmac-btw = nixpkgs.lib.nixosSystem {
       modules = [
         ./hosts/nixmac-btw/configuration.nix
