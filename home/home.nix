@@ -38,9 +38,6 @@
     obs-studio
 
     # terminal & shell
-    fastfetch
-    eza
-    zoxide
     lazygit
     fzf
 
@@ -71,10 +68,6 @@
     # games
     xonotic
     ddnet
-
-    # password namager
-    # NOTE: I use Bitwarden but keep KeePassXC for other things.
-    keepassxc
 
     # office
     libreoffice-stable
