@@ -8,7 +8,6 @@
     shellAliases = {
       "ls" = "${lib.getExe pkgs.eza} -l --icons=always --color=always";
       "mux" = lib.getExe pkgs.tmuxinator;
-      "cd" = "z";
     };
 
     sessionVariables = {
@@ -19,7 +18,6 @@
     initContent = ''
       [ -f ~/.secrets ] && source ~/.secrets
 
-      eval "$(${lib.getExe pkgs.zoxide} init zsh)"
       eval "$(${lib.getExe pkgs.starship} init zsh)"
       set -o vi
 
