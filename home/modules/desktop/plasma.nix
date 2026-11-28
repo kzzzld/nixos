@@ -52,11 +52,11 @@
 
     workspace = {
       clickItemTo = "open"; # If you liked the click-to-open default from plasma 5
-      wallpaper = "${../../walls/dark-forest.jpg}";
+      wallpaper = "${../../walls/pacman.png}";
       cursor.theme = "Vimix-cursors";
     };
 
-    kscreenlocker.appearance.wallpaper = "${../../walls/dark-forest.jpg}";
+    kscreenlocker.appearance.wallpaper = "${../../walls/tokyo_night_catppuccin.jpg}";
 
     kwin.virtualDesktops = {
       number = 6;
@@ -101,10 +101,22 @@
         enable = true;
         middleButtonEmulation = true;
         tapToClick = false;
+        rightClickMethod = "twoFingers";
         naturalScroll = false;
         vendorId = "05ac";
         productId = "0351";
         name = "Apple MTP multi-touch";
+      }
+
+      {
+        enable = true;
+        middleButtonEmulation = true;
+        tapToClick = false;
+        rightClickMethod = "twoFingers";
+        naturalScroll = false;
+        vendorId = "06cb";
+        productId = "0000";
+        name = "Synaptics TM2749-001";
       }
     ];
 
