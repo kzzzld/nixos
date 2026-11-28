@@ -52,11 +52,11 @@
 
     workspace = {
       clickItemTo = "open"; # If you liked the click-to-open default from plasma 5
-      wallpaper = ../../walls/dark-forest.jpg;
+      wallpaper = "${../../walls/dark-forest.jpg}";
       cursor.theme = "Vimix-cursors";
     };
 
-    kscreenlocker.appearance.wallpaper = ../../walls/dark-forest.jpg;
+    kscreenlocker.appearance.wallpaper = "${../../walls/dark-forest.jpg}";
 
     kwin.virtualDesktops = {
       number = 6;
